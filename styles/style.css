@@ -128,3 +128,117 @@
 .header__subtitle {
     padding: 8px;
 }
+
+/* Основной контент */
+
+.main {
+    display: grid;
+    gap: 32px;
+    padding: 24px var(--page-gutter);
+}
+
+.section {
+    display: grid;
+    gap: 16px;
+}
+
+/* заголовок секции без плашки, цвет акцентный */
+.section__title {
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+/* вариант заголовка на плашке: цвет текста тёмный, а не акцентный */
+.section__title_decor {
+    padding: 4px 8px;
+    color: var(--title-decor-text-color);
+    font-size: 14px;
+}
+
+.section__content {
+    display: grid;
+    gap: 16px;
+}
+
+.article {
+    display: grid;
+    gap: 8px;
+}
+
+.article__title {
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+/* заголовки советов тоньше, чем у основных блоков */
+.article__title_light {
+    font-weight: 400;
+}
+
+/* Ссылки в тексте */
+
+.link {
+    color: var(--link-color);
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--link-shadow-color);
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.link:focus-visible {
+    outline: 1px solid var(--link-color);
+    outline-offset: 2px;
+}
+
+/* Галерея */
+
+/* мозаика из пяти картинок, размеры рядов держат пропорции макета */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 17fr 21fr 28fr;
+    gap: 8px;
+    aspect-ratio: 667 / 690;
+}
+
+.gallery__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: cover;
+}
+
+.gallery__image_type_sunset {
+    grid-column: span 2;
+}
+
+.gallery__image_type_ice-cream {
+    grid-row: span 2;
+}
+
+.gallery__image_type_tape {
+    grid-row: span 2;
+}
+
+.gallery__image_type_street {
+    grid-column: span 2;
+}
+
+/* Футер */
+
+.footer {
+    position: relative;
+    padding: 96px var(--page-gutter);
+    text-align: center;
+}
+
+.footer__title {
+    color: var(--title-color);
+    font-size: clamp(3rem, 2.5rem + 3vw, 4rem);
+    line-height: 1;
+    text-shadow: 2px 2px 0 var(--accent-color);
+}
