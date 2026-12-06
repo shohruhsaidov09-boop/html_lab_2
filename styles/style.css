@@ -19,3 +19,112 @@
     font-weight: 700;
     background-color: var(--accent-color);
 }
+
+/* Шапка */
+
+/* шапка это грид: меню, заголовок и плашка идут друг под другом */
+/* relative нужен для абсолютных REC и уголков */
+.header {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding: 48px var(--page-gutter) 16px;
+}
+
+/* Декоративные уголки, их же возьмём для футера */
+
+.decorated-zone::before,
+.decorated-zone::after {
+    content: '';
+    position: absolute;
+    inline-size: 16px;
+    block-size: 16px;
+    border: 0 solid var(--accent-color);
+}
+
+/* правый верхний уголок: границы сверху и справа */
+.decorated-zone::before {
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    border-block-start-width: 1px;
+    border-inline-end-width: 1px;
+}
+
+/* левый нижний уголок: границы снизу и слева */
+.decorated-zone::after {
+    inset-block-end: 8px;
+    inset-inline-start: 8px;
+    border-block-end-width: 1px;
+    border-inline-start-width: 1px;
+}
+
+/* Надпись REC */
+
+.header__rec {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-end: 24px;
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+/* точка справа от надписи */
+.header__rec::after {
+    content: '';
+    display: inline-block;
+    inline-size: 10px;
+    block-size: 10px;
+    margin-inline-start: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+}
+
+/* Меню переключения темы */
+
+.header__theme-menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.header__theme-menu-button {
+    padding: 4px 12px;
+    border: 1px solid transparent;
+    color: var(--accent-color);
+    font-family: inherit;
+    font-size: 18px;
+    background: none;
+    cursor: pointer;
+}
+
+/* выбранная кнопка с рамкой и не нажимается */
+.header__theme-menu-button_active {
+    border-color: var(--accent-color);
+    pointer-events: none;
+}
+
+/* при наведении рамка бледнее */
+.header__theme-menu-button:hover {
+    border-color: rgb(255 0 112 / 40%);
+}
+
+/* при фокусе с клавиатуры только линия снизу */
+.header__theme-menu-button:focus-visible {
+    outline: none;
+    border-color: transparent;
+    border-block-end-color: var(--accent-color);
+}
+
+/* Заголовок и подзаголовок */
+
+.header__title {
+    color: var(--title-color);
+    font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+    line-height: 1;
+    text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__subtitle {
+    padding: 8px;
+}
