@@ -1,5 +1,21 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
+/* page: шрифт, цвет и фоновая картинка, которая не двигается при прокрутке */
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: var(--page-background-color);
+    background-image: var(--page-background-image);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* общий класс для всех плашек с цветным фоном */
+.title-decor {
+    color: var(--title-decor-text-color);
+    font-weight: 700;
+    background-color: var(--accent-color);
 }
